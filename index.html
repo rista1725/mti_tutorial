@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Computing & FinOps — Rangkuman Materi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050d1a;
+      --surface: #0a1628;
+      --surface2: #0f2040;
+      --teal: #00e5c3;
+      --teal-dim: #00b89a;
+      --blue: #1a6fff;
+      --text: #e8f0fe;
+      --muted: #7899c2;
+      --border: rgba(0,229,195,0.15);
+      --glow: 0 0 40px rgba(0,229,195,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .hero-orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,229,195,0.18) 0%, transparent 70%);
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .hero-orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(26,111,255,0.15) 0%, transparent 70%);
+      bottom: 0; right: -100px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,229,195,0.08);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 2rem;
+      animation: fadeDown 0.8s ease both;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      animation: fadeDown 0.8s ease 0.1s both;
+    }
+
+    h1 .accent {
+      background: linear-gradient(135deg, var(--teal) 0%, #4eecd9 50%, var(--blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      font-weight: 300;
+      margin-top: 1.5rem;
+      animation: fadeDown 0.8s ease 0.2s both;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+      animation: fadeDown 0.8s ease 0.3s both;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .hero-meta-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+    .hero-meta-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      animation: fadeDown 0.8s ease 0.6s both;
+    }
+    .scroll-arrow {
+      width: 24px;
+      height: 36px;
+      border: 2px solid rgba(0,229,195,0.3);
+      border-radius: 12px;
+      position: relative;
+    }
+    .scroll-arrow::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--teal);
+      animation: scrollDown 1.5s infinite;
+    }
+    @keyframes scrollDown {
+      0% { opacity: 1; top: 6px; }
+      100% { opacity: 0; top: 18px; }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5,13,26,0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--teal);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0;
+      list-style: none;
+    }
+    .nav-links a {
+      display: block;
+      padding: 0 1rem;
+      height: 60px;
+      line-height: 60px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    /* ── CARD GRID ── */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover {
+      border-color: rgba(0,229,195,0.35);
+      transform: translateY(-4px);
+      box-shadow: var(--glow);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: rgba(0,229,195,0.1);
+      border: 1px solid rgba(0,229,195,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* ── NUMBER CARD ── */
+    .num-card {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: border-color 0.3s;
+    }
+    .num-card:hover { border-color: rgba(0,229,195,0.35); }
+    .num-badge {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(0,229,195,0.12);
+      border: 1px solid rgba(0,229,195,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+    .num-card-body p { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    thead tr {
+      background: rgba(0,229,195,0.08);
+    }
+    th {
+      padding: 1rem 1.5rem;
+      text-align: left;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 1rem 1.5rem;
+      color: var(--muted);
+      border-bottom: 1px solid rgba(0,229,195,0.06);
+    }
+    td:first-child {
+      color: var(--text);
+      font-weight: 500;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(0,229,195,0.03); }
+
+    /* ── STAT ROW ── */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .stat-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .stat-num.red { color: #ff5c6a; }
+    .stat-num.orange { color: #ff9a3c; }
+    .stat-num.teal { color: var(--teal); }
+    .stat-label { color: var(--muted); font-size: 0.8rem; margin-top: 0.5rem; }
+
+    /* ── PHASE CARDS ── */
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .phase-card::after {
+      content: attr(data-num);
+      position: absolute;
+      right: -10px;
+      top: -20px;
+      font-family: 'Syne', sans-serif;
+      font-size: 8rem;
+      font-weight: 800;
+      color: rgba(0,229,195,0.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .phase-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.5rem;
+    }
+    .phase-card h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+    .phase-list { list-style: none; }
+    .phase-list li {
+      padding: 0.4rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+    .phase-list li::before {
+      content: '→';
+      color: var(--teal);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── MATURITY ── */
+    .maturity-row {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      position: relative;
+    }
+    .maturity-row::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(0,229,195,0.3), var(--teal), rgba(0,229,195,0.3));
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+    .maturity-step {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      margin: 0 0.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .maturity-step:hover {
+      border-color: rgba(0,229,195,0.4);
+      transform: translateY(-6px);
+    }
+    .maturity-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(0,229,195,0.2);
+      margin: 0 auto 1.2rem;
+    }
+    .maturity-step h3 {
+      color: var(--teal);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .maturity-step p { color: var(--muted); font-size: 0.85rem; }
+
+    /* ── CHALLENGE TAG ── */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .challenge-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 12px 12px 0;
+      padding: 1.2rem 1.5rem;
+    }
+    .challenge-item h3 { font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .challenge-item p { color: var(--muted); font-size: 0.85rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    footer span { color: var(--teal); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .maturity-row { flex-direction: column; }
+      .maturity-row::before { display: none; }
+      .maturity-step { margin: 0.4rem 0; }
+      .nav-links { display: none; }
+    }
+
+    /* ── SCROLL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-badge">Rangkuman Materi Kuliah</div>
+
+  <h1>Cloud Computing<br /><span class="accent">&amp; FinOps</span></h1>
+  <p class="hero-sub">Memahami Teknologi Komputasi Awan dan Mengoptimalkan Nilai Bisnis melalui Financial Operations</p>
+
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="hero-meta-val">5</span>
+      <span class="hero-meta-label">Karakteristik NIST</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-val">3</span>
+      <span class="hero-meta-label">Model Layanan</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-val">4</span>
+      <span class="hero-meta-label">Deployment Model</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-val">3</span>
+      <span class="hero-meta-label">Fase FinOps</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">☁ CloudFinOps</a>
+    <ul class="nav-links">
+      <li><a href="#definisi">Definisi</a></li>
+      <li><a href="#karakteristik">Karakteristik</a></li>
+      <li><a href="#layanan">Layanan</a></li>
+      <li><a href="#deployment">Deployment</a></li>
+      <li><a href="#finops">FinOps</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- DEFINISI -->
+<section id="definisi">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">Pengantar</span>
+      <h2>Apa itu Cloud Computing?</h2>
+      <p class="section-desc">Teknologi komputasi terdistribusi yang memungkinkan akses layanan komputasi melalui internet secara fleksibel.</p>
+    </div>
+    <div class="grid-2 reveal">
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Asal Usul</h3>
+        <p>Berkembang dari konsep <em>grid computing</em> pada pertengahan hingga akhir 1990-an. Istilah "komputasi awan" mulai populer akhir 2007 untuk menggambarkan pemindahan layanan sehari-hari ke Internet.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💡</div>
+        <h3>Definisi Inti</h3>
+        <p>Sebuah model pengiriman layanan komputasi yang mengizinkan individu dan bisnis menggunakan perangkat lunak dan keras yang dikelola pihak ketiga dari lokasi terpencil, dapat diakses dari mana saja selama ada koneksi jaringan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- KARAKTERISTIK -->
+<section id="karakteristik">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">NIST Framework</span>
+      <h2>5 Karakteristik Cloud Computing</h2>
+      <p class="section-desc">Menurut NIST (National Institute of Standards and Technology), kelima karakteristik ini wajib ada agar suatu penyedia bisa disebut Cloud Provider.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem;" class="reveal">
+      <div class="num-card">
+        <div class="num-badge">01</div>
+        <div class="num-card-body">
+          <h3>Resource Pooling</h3>
+          <p>Sumber daya komputasi (storage, CPU, memory, bandwidth) dikumpulkan penyedia layanan untuk melayani banyak pelanggan dengan model <em>multi-tenant</em>.</p>
+        </div>
+      </div>
+      <div class="num-card">
+        <div class="num-badge">02</div>
+        <div class="num-card-body">
+          <h3>Broad Network Access</h3>
+          <p>Layanan tersedia melalui jaringan dan dapat diakses berbagai perangkat: smartphone, tablet, laptop, workstation, dll.</p>
+        </div>
+      </div>
+      <div class="num-card">
+        <div class="num-badge">03</div>
+        <div class="num-card-body">
+          <h3>Measured Service</h3>
+          <p>Tersedia layanan monitoring otomatis untuk mengoptimasi pemakaian. Dapat memantau bandwidth, storage, processing, dan jumlah pengguna aktif secara real-time.</p>
+        </div>
+      </div>
+      <div class="num-card">
+        <div class="num-badge">04</div>
+        <div class="num-card-body">
+          <h3>Rapid Elasticity</h3>
+          <p>Kapasitas layanan dapat dinaikkan atau diturunkan secara dinamis sesuai kebutuhan. Kapasitas tersedia secara tidak terbatas dan dapat dipilih kapan saja.</p>
+        </div>
+      </div>
+      <div class="num-card">
+        <div class="num-badge">05</div>
+        <div class="num-card-body">
+          <h3>Self Service</h3>
+          <p>Cloud Consumer dapat mengkonfigurasi layanan secara mandiri melalui sistem, tanpa interaksi langsung dengan pihak Cloud Provider. Konfigurasi tersedia secara otomatis dan instan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LAYANAN -->
+<section id="layanan">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">Model Layanan</span>
+      <h2>Tiga Jenis Layanan Cloud</h2>
+      <p class="section-desc">NIST membagi layanan Cloud Computing ke dalam tiga kategori utama berdasarkan tingkatan sumber daya yang disediakan.</p>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="card">
+        <div class="card-icon">📦</div>
+        <h3>SaaS</h3>
+        <p style="color:var(--teal);font-size:0.78rem;letter-spacing:0.1em;margin-bottom:0.8rem;">SOFTWARE AS A SERVICE</p>
+        <p>Pelanggan menggunakan perangkat lunak yang disediakan cloud provider. Tidak perlu membeli lisensi — cukup berlangganan dan bayar sesuai pemakaian.</p>
+        <p style="margin-top:1rem;font-size:0.82rem;"><strong style="color:var(--text)">Contoh:</strong> Gmail, Google Docs, Office 365, Facebook, Skype</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔧</div>
+        <h3>PaaS</h3>
+        <p style="color:var(--teal);font-size:0.78rem;letter-spacing:0.1em;margin-bottom:0.8rem;">PLATFORM AS A SERVICE</p>
+        <p>Menyewa "lingkungan" untuk menjalankan aplikasi. Developer dapat fokus pada pengembangan tanpa perlu memikirkan infrastruktur dan pemeliharaan platform.</p>
+        <p style="margin-top:1rem;font-size:0.82rem;"><strong style="color:var(--text)">Contoh:</strong> Amazon Web Services, Windows Azure, Google App Engine</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🖥️</div>
+        <h3>IaaS</h3>
+        <p style="color:var(--teal);font-size:0.78rem;letter-spacing:0.1em;margin-bottom:0.8rem;">INFRASTRUCTURE AS A SERVICE</p>
+        <p>Menyewa infrastruktur IT (CPU, storage, RAM, bandwidth). Tidak perlu membeli hardware fisik. Konfigurasi dapat diubah (scale up/down) dengan mudah.</p>
+        <p style="margin-top:1rem;font-size:0.82rem;"><strong style="color:var(--text)">Contoh:</strong> Amazon EC2, Rackspace Cloud, Windows Azure</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DEPLOYMENT -->
+<section id="deployment">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">Deployment Model</span>
+      <h2>Empat Model Deployment</h2>
+      <p class="section-desc">Pilihan deployment cloud disesuaikan dengan kebutuhan keamanan, biaya, dan fleksibilitas organisasi.</p>
+    </div>
+    <div class="grid-2 reveal">
+      <div class="card">
+        <div class="card-icon">🌍</div>
+        <h3>Public Cloud</h3>
+        <p>Layanan untuk masyarakat umum. Tersedia gratis (Gmail, Facebook) atau berbayar (Office365, Salesforce).</p>
+        <p style="margin-top:1rem;font-size:0.85rem;"><span style="color:#4ade80">✓</span> <span style="color:var(--muted)">Tidak perlu investasi infrastruktur</span></p>
+        <p style="font-size:0.85rem;"><span style="color:#ff5c6a">✗</span> <span style="color:var(--muted)">Tergantung kualitas koneksi internet</span></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>Private Cloud</h3>
+        <p>Layanan khusus internal organisasi/perusahaan. Departemen IT berperan sebagai service provider internal.</p>
+        <p style="margin-top:1rem;font-size:0.85rem;"><span style="color:#4ade80">✓</span> <span style="color:var(--muted)">Hemat bandwidth internet</span></p>
+        <p style="font-size:0.85rem;"><span style="color:#ff5c6a">✗</span> <span style="color:var(--muted)">Investasi besar untuk infrastruktur</span></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Hybrid Cloud</h3>
+        <p>Gabungan Public &amp; Private Cloud. Contoh: menggunakan Office365 (public) sambil mempertahankan Active Directory di server lokal (private).</p>
+        <p style="margin-top:1rem;font-size:0.85rem;"><span style="color:#4ade80">✓</span> <span style="color:var(--muted)">Keamanan data terjamin &amp; fleksibel</span></p>
+        <p style="font-size:0.85rem;"><span style="color:#ff5c6a">✗</span> <span style="color:var(--muted)">Integrasi internet perlu perencanaan matang</span></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h3>Community Cloud</h3>
+        <p>Dibangun eksklusif untuk komunitas dengan kepentingan yang sama, seperti standar keamanan, aturan, atau compliance tertentu.</p>
+        <p style="margin-top:1rem;font-size:0.85rem;"><span style="color:#4ade80">✓</span> <span style="color:var(--muted)">Kolaborasi antar organisasi</span></p>
+        <p style="font-size:0.85rem;"><span style="color:#ff5c6a">✗</span> <span style="color:var(--muted)">Ketergantungan antar organisasi</span></p>
+      </div>
+    </div>
+
+    <!-- Challenges -->
+    <div style="margin-top:4rem;" class="reveal">
+      <span class="section-tag">Tantangan</span>
+      <h2>Tantangan Cloud Computing</h2>
+      <div class="challenge-grid" style="margin-top:1.5rem;">
+        <div class="challenge-item">
+          <h3>🌐 Ketergantungan Internet</h3>
+          <p>Akses ke cloud membutuhkan koneksi internet yang stabil. Gangguan jaringan langsung berdampak pada akses data.</p>
+        </div>
+        <div class="challenge-item">
+          <h3>🛡️ Keamanan &amp; Privasi</h3>
+          <p>Risiko kebocoran data dan serangan siber tetap ada meski penyedia cloud menawarkan enkripsi dan firewall.</p>
+        </div>
+        <div class="challenge-item">
+          <h3>⚙️ Kontrol Terbatas</h3>
+          <p>Pengguna memiliki keterbatasan kontrol infrastruktur dibanding sistem lokal. Integrasi aplikasi lama juga jadi tantangan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FINOPS -->
+<section id="finops">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">Financial Operations</span>
+      <h2>Pengantar <span style="color:var(--teal)">FinOps</span></h2>
+      <p class="section-desc">FinOps menyatukan tim Teknologi, Keuangan, dan Bisnis untuk memaksimalkan nilai dari setiap investasi cloud — bukan sekadar memotong biaya.</p>
+    </div>
+
+    <!-- Evolusi Biaya -->
+    <div class="grid-2 reveal" style="margin-bottom:3rem;">
+      <div class="card">
+        <div class="card-icon">🏢</div>
+        <h3>Model Tradisional (CapEx)</h3>
+        <p>Investasi besar di awal (Capital Expenditure) untuk perangkat keras fisik. Kapasitas tetap dan membutuhkan waktu pengadaan lama.</p>
+      </div>
+      <div class="card" style="border-color:rgba(0,229,195,0.3);">
+        <div class="card-icon">☁️</div>
+        <h3>Model Cloud (OpEx)</h3>
+        <p>Biaya operasional berbasis pemakaian (pay-as-you-go). Sangat fleksibel, namun sulit diprediksi tanpa manajemen yang tepat — inilah mengapa FinOps dibutuhkan.</p>
+      </div>
+    </div>
+
+    <!-- Krisis Pemborosan -->
+    <div class="reveal" style="margin-bottom:3rem;">
+      <span class="section-tag">Krisis Pemborosan</span>
+      <h2>Cloud Waste Dunia</h2>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-num red">32%</div>
+          <div class="stat-label">Rata-rata Cloud Waste dari Anggaran</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num orange">$44.5M</div>
+          <div class="stat-label">Total Waste Estimasi 2025</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num teal">82%</div>
+          <div class="stat-label">Workload Over-provisioned Resources</div>
+        </div>
+      </div>
+      <p style="color:var(--muted);font-size:0.85rem;margin-top:1rem;font-style:italic;">Hampir sepertiga biaya Cloud di dunia terbuang sia-sia karena sumber daya idle atau tidak efisien.</p>
+    </div>
+
+    <!-- 3 Fase -->
+    <div class="reveal">
+      <span class="section-tag">Framework FinOps</span>
+      <h2>3 Fase Operasional</h2>
+    </div>
+    <div class="phase-grid reveal" style="margin-top:1.5rem;">
+      <div class="phase-card" data-num="1">
+        <div class="phase-label">Fase 01</div>
+        <h3>INFORM</h3>
+        <ul class="phase-list">
+          <li><strong>Tagging</strong> — Labeling setiap resource cloud untuk identifikasi pemilik dan proyek</li>
+          <li><strong>Visibility</strong> — Dashboard real-time untuk memantau lonjakan biaya secara instan</li>
+          <li><strong>Allocation</strong> — Biaya dibebankan ke departemen yang tepat (Chargeback)</li>
+        </ul>
+      </div>
+      <div class="phase-card" data-num="2">
+        <div class="phase-label">Fase 02</div>
+        <h3>OPTIMIZE</h3>
+        <ul class="phase-list">
+          <li><strong>Reserved Instances</strong> — Diskon dari komitmen jangka panjang (hingga 40%)</li>
+          <li><strong>Rightsizing</strong> — Menyesuaikan spesifikasi resource dengan kebutuhan nyata (35%)</li>
+          <li><strong>Spot Instances</strong> — Memanfaatkan kapasitas idle cloud provider dengan harga murah (15%)</li>
+        </ul>
+      </div>
+      <div class="phase-card" data-num="3">
+        <div class="phase-label">Fase 03</div>
+        <h3>OPERATE</h3>
+        <ul class="phase-list">
+          <li><strong>Automated Governance</strong> — Menghapus resource tidak dipakai di luar jam kerja secara otomatis</li>
+          <li><strong>KPI &amp; Metrics</strong> — Efisiensi biaya menjadi metrik performa tim Engineering</li>
+          <li><strong>Policy Enforcement</strong> — Aturan ketat siapa yang boleh membuat resource berbiaya tinggi</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Stakeholder -->
+    <div style="margin-top:4rem;" class="reveal">
+      <span class="section-tag">Pemangku Kepentingan</span>
+      <h2>Siapa yang Terlibat?</h2>
+      <div class="table-wrap" style="margin-top:1.5rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Persona</th>
+              <th>Tanggung Jawab</th>
+              <th>Fokus FinOps</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Engineering</td><td>Membangun &amp; mengelola infrastruktur</td><td>Efisiensi &amp; Rightsizing</td></tr>
+            <tr><td>Finance</td><td>Manajemen anggaran &amp; pelaporan</td><td>Prediksi biaya &amp; Alokasi anggaran</td></tr>
+            <tr><td>Product Owner</td><td>Strategi produk &amp; nilai pasar</td><td>Analisis biaya per fitur</td></tr>
+            <tr><td>Executive</td><td>Keputusan strategis organisasi</td><td>ROI &amp; Pertumbuhan bisnis</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Unit Economics -->
+    <div style="margin-top:4rem;" class="reveal">
+      <span class="section-tag">Mengukur Nilai</span>
+      <h2>Unit Economics</h2>
+      <div class="card" style="max-width:600px;margin-top:1.5rem;">
+        <p style="margin-bottom:1rem;">FinOps tidak hanya bertanya <em>"Berapa biayanya?"</em>, tetapi:</p>
+        <p style="font-size:1.2rem;color:var(--text);font-weight:500;margin-bottom:1.5rem;">"Berapa biaya per satu transaksi bisnis?"</p>
+        <div style="background:rgba(0,229,195,0.06);border:1px solid var(--border);border-radius:10px;padding:1rem 1.5rem;font-family:monospace;font-size:0.95rem;">
+          Unit Cost = Total Cloud Spend ÷ Business Units (Users/Orders/etc.)
+        </div>
+      </div>
+    </div>
+
+    <!-- Maturity Model -->
+    <div style="margin-top:4rem;" class="reveal">
+      <span class="section-tag">Tingkat Kematangan</span>
+      <h2>FinOps Maturity Model</h2>
+      <div class="maturity-row" style="margin-top:2rem;">
+        <div class="maturity-step">
+          <div class="maturity-dot"></div>
+          <h3>CRAWL</h3>
+          <p>Mulai dengan visibilitas dasar dan tagging. Masih banyak proses manual.</p>
+        </div>
+        <div class="maturity-step">
+          <div class="maturity-dot"></div>
+          <h3>WALK</h3>
+          <p>Kebijakan optimasi mulai dijalankan rutin. Kolaborasi antar tim terbentuk.</p>
+        </div>
+        <div class="maturity-step">
+          <div class="maturity-dot"></div>
+          <h3>RUN</h3>
+          <p>Otomasi penuh. Biaya cloud dihitung sebagai nilai strategis bisnis real-time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Rangkuman Materi Kuliah — <span>Cloud Computing &amp; Introduction to FinOps</span></p>
+  <p style="margin-top:0.5rem;">Dibuat dengan ☁ untuk keperluan akademis</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
